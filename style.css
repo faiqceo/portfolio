@@ -2915,12 +2915,25 @@ body.profile-body {
   justify-content: space-between;
 }
 
+.profile-name-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 .profile-header h1 {
   color: #171717;
   font-size: 14px;
   font-weight: 500;
   letter-spacing: 0;
   line-height: 20px;
+}
+
+.profile-verified {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 14px;
+  display: block;
 }
 
 .profile-availability {
