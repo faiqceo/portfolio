@@ -524,6 +524,14 @@ html.reduced-motion .hero-status-dot {
   animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
+  .bridge-clouds,
+  .bridge-moon,
+  .bridge-boat,
+  .bridge-water-lines,
+  .bridge-lights {
+    animation: none;
+  }
+
   .anim-item {
     animation: none;
     opacity: 1;
@@ -3268,6 +3276,62 @@ body.profile-body {
 .profile-footer a:hover span,
 .profile-footer a:focus-visible span {
   transform: translate(2px, -2px);
+}
+
+.profile-bridge {
+  margin-top: 22px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111827;
+  box-shadow: 0 16px 40px rgba(23, 104, 193, .06);
+}
+
+.profile-bridge svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bridge-clouds {
+  animation: bridge-drift 14s ease-in-out infinite alternate;
+}
+
+.bridge-moon {
+  transform-origin: 482px 64px;
+  animation: bridge-pulse 5s ease-in-out infinite;
+}
+
+.bridge-boat {
+  transform-origin: 278px 158px;
+  animation: bridge-float 4.5s ease-in-out infinite;
+}
+
+.bridge-water-lines {
+  animation: bridge-water 3.8s ease-in-out infinite alternate;
+}
+
+.bridge-lights {
+  animation: bridge-pulse 3.2s ease-in-out infinite;
+}
+
+@keyframes bridge-drift {
+  from { transform: translateX(-5px); }
+  to { transform: translateX(8px); }
+}
+
+@keyframes bridge-pulse {
+  0%, 100% { opacity: .55; }
+  50% { opacity: 1; }
+}
+
+@keyframes bridge-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(3px) rotate(1deg); }
+}
+
+@keyframes bridge-water {
+  from { transform: translateX(-3px); opacity: .72; }
+  to { transform: translateX(4px); opacity: 1; }
 }
 
 .project-detail-page[hidden] {
