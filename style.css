@@ -3313,9 +3313,19 @@ body.profile-body {
   animation: bridge-pulse 3.2s ease-in-out infinite;
 }
 
+.bridge-car {
+  animation: bridge-car-pass 14s cubic-bezier(.45, 0, .55, 1) infinite;
+}
+
 @keyframes bridge-drift {
   from { transform: translateX(-5px); }
   to { transform: translateX(8px); }
+}
+
+@keyframes bridge-car-pass {
+  0% { transform: translateX(30px); }
+  22% { transform: translateX(620px); }
+  100% { transform: translateX(620px); }
 }
 
 @keyframes bridge-pulse {
@@ -3529,6 +3539,15 @@ body.profile-body {
 
 @media (prefers-reduced-motion: reduce) {
   .profile-availability-dot {
+    animation: none;
+  }
+
+  .bridge-clouds,
+  .bridge-moon,
+  .bridge-boat,
+  .bridge-water-lines,
+  .bridge-lights,
+  .bridge-car {
     animation: none;
   }
 
