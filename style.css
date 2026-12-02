@@ -3282,8 +3282,7 @@ body.profile-body {
   margin-top: 22px;
   overflow: hidden;
   border-radius: 12px;
-  background: #111827;
-  box-shadow: 0 16px 40px rgba(23, 104, 193, .06);
+  background: transparent;
 }
 
 .profile-bridge svg {
