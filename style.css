@@ -3292,7 +3292,7 @@ body.profile-body {
 }
 
 .bridge-clouds {
-  animation: bridge-drift 14s ease-in-out infinite alternate;
+  animation: bridge-drift 36s ease-in-out infinite alternate;
 }
 
 .bridge-moon {
@@ -3301,7 +3301,7 @@ body.profile-body {
 }
 
 .bridge-boat {
-  transform-origin: 278px 158px;
+  transform-origin: 275px 163px;
   animation: bridge-float 4.5s ease-in-out infinite;
 }
 
@@ -3314,7 +3314,11 @@ body.profile-body {
 }
 
 .bridge-car {
-  animation: bridge-car-pass 14s cubic-bezier(.45, 0, .55, 1) infinite;
+  transform: translateX(-60px);
+}
+
+.bridge-car.is-passing {
+  animation: bridge-car-pass 3.8s cubic-bezier(.42, 0, .58, 1) both;
 }
 
 @keyframes bridge-drift {
@@ -3323,9 +3327,8 @@ body.profile-body {
 }
 
 @keyframes bridge-car-pass {
-  0% { transform: translateX(30px); }
-  22% { transform: translateX(620px); }
-  100% { transform: translateX(620px); }
+  from { transform: translateX(-60px); }
+  to { transform: translateX(560px); }
 }
 
 @keyframes bridge-pulse {
@@ -3334,8 +3337,8 @@ body.profile-body {
 }
 
 @keyframes bridge-float {
-  0%, 100% { transform: translateY(0) rotate(-1deg); }
-  50% { transform: translateY(3px) rotate(1deg); }
+  0%, 100% { transform: translate(0, 0) rotate(-.6deg); }
+  50% { transform: translate(2px, 2px) rotate(.6deg); }
 }
 
 @keyframes bridge-water {
@@ -3549,6 +3552,9 @@ body.profile-body {
   .bridge-lights,
   .bridge-car {
     animation: none;
+  }
+  .bridge-car {
+    transform: translateX(245px);
   }
 
   #home-page > .profile-header,
