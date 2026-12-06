@@ -3303,6 +3303,33 @@ body.profile-body {
   animation: bridge-drift 36s ease-in-out infinite alternate;
 }
 
+.bridge-bird {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bridge-bird-flutter 4s ease-in-out infinite;
+}
+
+.bridge-bird:nth-child(2) {
+  animation-delay: .7s;
+}
+
+.bridge-bird:nth-child(3) {
+  animation-delay: 1.4s;
+}
+
+.bridge-bird-chirp {
+  opacity: 0;
+  animation: bridge-chirp 3.6s ease-in-out infinite;
+}
+
+.bridge-bird:nth-child(2) .bridge-bird-chirp {
+  animation-delay: .8s;
+}
+
+.bridge-bird:nth-child(3) .bridge-bird-chirp {
+  animation-delay: 1.6s;
+}
+
 .bridge-moon {
   transform-origin: 482px 64px;
   animation: bridge-pulse 5s ease-in-out infinite;
@@ -3332,6 +3359,16 @@ body.profile-body {
 @keyframes bridge-drift {
   from { transform: translateX(-5px); }
   to { transform: translateX(8px); }
+}
+
+@keyframes bridge-bird-flutter {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes bridge-chirp {
+  0%, 8%, 100% { opacity: 0; }
+  2%, 5% { opacity: .8; }
 }
 
 @keyframes bridge-car-pass {
@@ -3603,9 +3640,16 @@ body.profile-body {
   .bridge-boat,
   .bridge-water-lines,
   .bridge-lights,
+  .bridge-bird,
+  .bridge-bird-chirp,
   .bridge-car {
     animation: none;
   }
+
+  .bridge-bird-chirp {
+    opacity: .65;
+  }
+
   .bridge-car {
     transform: translateX(245px);
   }
