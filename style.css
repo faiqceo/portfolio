@@ -3117,17 +3117,17 @@ body.profile-body {
 
 .project-list [data-project="playfield"] .project-logo {
   left: 0;
-  width: 72px;
-  height: 40px;
-  padding: 0;
-  border-radius: 0;
-  background: transparent;
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  border-radius: 6px;
+  background: #0b0b0b;
   object-fit: contain;
 }
 
 .project-brand-logo {
   display: block;
-  width: min(100%, 320px);
+  width: min(100%, 550px);
   height: auto;
   margin-top: 20px;
   border-radius: 12px;
@@ -3430,6 +3430,51 @@ body.profile-body {
   font-size: 14px;
   font-weight: 560;
   line-height: 20px;
+}
+
+.project-game-section {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid #e7e7e7;
+}
+
+.project-article h3 {
+  margin: 0;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 560;
+  line-height: 20px;
+}
+
+.project-game-section > p {
+  margin: 8px 0 0;
+  color: #444;
+  line-height: 20px;
+}
+
+.project-game-versions {
+  display: grid;
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.project-game-figure {
+  margin: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.project-game-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.project-game-figure figcaption {
+  padding-top: 8px;
+  color: #929292;
+  font-size: 12px;
+  line-height: 18px;
 }
 
 .project-feature-list {
