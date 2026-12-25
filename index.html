@@ -38,10 +38,39 @@
                   stroke-linejoin="round" />
               </svg>
             </div>
-            <span class="profile-availability"
-              ><span class="profile-availability-dot" aria-hidden="true"></span
-              >available</span
-            >
+            <div class="profile-header-actions">
+              <button
+                class="theme-toggle"
+                type="button"
+                aria-label="Toggle color theme"
+                aria-pressed="false">
+                <span
+                  class="theme-toggle-option is-active"
+                  data-theme-option="light"
+                  aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <circle cx="12" cy="12" r="3.5" />
+                    <path
+                      d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"
+                    />
+                  </svg>
+                </span>
+                <span
+                  class="theme-toggle-option"
+                  data-theme-option="dark"
+                  aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"
+                    />
+                  </svg>
+                </span>
+              </button>
+              <span class="profile-availability"
+                ><span class="profile-availability-dot" aria-hidden="true"></span
+                >available</span
+              >
+            </div>
           </div>
           <p class="profile-updated">Updated Nov 24, 2026</p>
         </header>
@@ -58,6 +87,22 @@
           <p>
             From <strong class="profile-highlight">idea to launch</strong>, I
             work across web, mobile, payments, gaming, and AI.
+          </p>
+          <p class="profile-tools">
+            I work with
+            <span class="profile-tool-badge" aria-hidden="true">
+              <img
+                class="profile-tool-icon"
+                src="/images/tool-logos/react.svg"
+                alt=""
+                width="18"
+                height="18" />
+              <span class="profile-tool-name">React</span>
+            </span>
+            <span class="sr-only">
+              React, TypeScript, JavaScript, Node.js, Python, Supabase, Figma,
+              and GitHub.
+            </span>
           </p>
           <p>
             Outside tech, I post videos on my
@@ -732,6 +777,55 @@
         const originalTitle = document.title;
         const bridge = document.querySelector(".profile-bridge");
         const bridgeCar = document.querySelector(".bridge-car");
+        const themeToggle = document.querySelector(".theme-toggle");
+        const toolBadge = document.querySelector(".profile-tool-badge");
+        const toolIcon = document.querySelector(".profile-tool-icon");
+        const toolName = document.querySelector(".profile-tool-name");
+        const tools = [
+          { icon: "/images/tool-logos/react.svg", name: "React" },
+          { icon: "/images/tool-logos/typescript.svg", name: "TypeScript" },
+          { icon: "/images/tool-logos/javascript.svg", name: "JavaScript" },
+          { icon: "/images/tool-logos/nodejs.svg", name: "Node.js" },
+          { icon: "/images/tool-logos/python.svg", name: "Python" },
+          { icon: "/images/tool-logos/supabase.svg", name: "Supabase" },
+          { icon: "/images/tool-logos/figma.svg", name: "Figma" },
+          { icon: "/images/tool-logos/github.svg", name: "GitHub" },
+        ];
+        let activeTool = 0;
+
+        if (themeToggle) {
+          const themeOptions = [
+            ...themeToggle.querySelectorAll(".theme-toggle-option"),
+          ];
+
+          themeToggle.addEventListener("click", () => {
+            const isDark = document.body.classList.toggle("theme-dark");
+            themeToggle.setAttribute("aria-pressed", String(isDark));
+            themeOptions.forEach((option) => {
+              option.classList.toggle(
+                "is-active",
+                option.dataset.themeOption === (isDark ? "dark" : "light"),
+              );
+            });
+          });
+        }
+
+        if (
+          toolBadge &&
+          toolIcon &&
+          toolName &&
+          !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          window.setInterval(() => {
+            toolBadge.classList.add("is-changing");
+            window.setTimeout(() => {
+              activeTool = (activeTool + 1) % tools.length;
+              toolIcon.src = tools[activeTool].icon;
+              toolName.textContent = tools[activeTool].name;
+              toolBadge.classList.remove("is-changing");
+            }, 180);
+          }, 2400);
+        }
 
         const selectProject = (selectedLink) => {
           projectList.classList.add("has-selection");
