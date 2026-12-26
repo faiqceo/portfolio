@@ -3103,27 +3103,40 @@ body.profile-body {
   font-weight: 600;
 }
 
-.profile-highlight-circled::before,
-.profile-highlight-circled::after {
+.profile-highlight-circle {
   position: absolute;
   z-index: -1;
-  border: 2px solid #df666b;
-  border-radius: 47% 53% 49% 51% / 53% 45% 55% 47%;
-  content: "";
+  top: -.45em;
+  left: -.35em;
+  width: calc(100% + .7em);
+  height: calc(100% + .9em);
+  overflow: visible;
   pointer-events: none;
 }
 
-.profile-highlight-circled::before {
-  inset: -.2em -.22em -.17em;
-  transform: rotate(-2deg);
+.profile-highlight-circle path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+  animation: profile-circle-draw 900ms cubic-bezier(.45, .02, .23, 1) .42s both;
 }
 
-.profile-highlight-circled::after {
-  inset: -.23em -.18em -.2em -.25em;
-  border-width: 1px;
-  border-radius: 53% 47% 51% 49% / 47% 54% 46% 52%;
-  opacity: .8;
-  transform: rotate(1.5deg);
+.profile-highlight-circle .profile-highlight-circle-second {
+  stroke-width: 1.3;
+  opacity: .72;
+  animation-delay: .68s;
+  animation-duration: 760ms;
+}
+
+@keyframes profile-circle-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 .profile-copy a {
@@ -3996,9 +4009,8 @@ body.profile-body.theme-dark .profile-highlight-circled {
   color: #ff858a;
 }
 
-body.profile-body.theme-dark .profile-highlight-circled::before,
-body.profile-body.theme-dark .profile-highlight-circled::after {
-  border-color: #ff858a;
+body.profile-body.theme-dark .profile-highlight-circle path {
+  stroke: #ff858a;
 }
 
 body.profile-body.theme-dark .profile-copy a {
@@ -4111,5 +4123,10 @@ body.profile-body.theme-dark .profile-action:focus-visible {
   .theme-toggle-option,
   .profile-action {
     transition: none;
+  }
+
+  .profile-highlight-circle path {
+    animation: none;
+    stroke-dashoffset: 0;
   }
 }
