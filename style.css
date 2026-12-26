@@ -3106,6 +3106,107 @@ body.profile-body {
   text-decoration-color: currentColor;
 }
 
+.profile-contact-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.profile-action-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.profile-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #e2e2e2;
+  border-radius: 11px;
+  color: #171717;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    color 160ms ease, transform 160ms ease;
+}
+
+.profile-action:hover {
+  transform: translateY(-1px);
+}
+
+.profile-action:focus-visible {
+  outline: 2px solid #1768c1;
+  outline-offset: 3px;
+}
+
+.profile-action-primary {
+  background: #fff;
+}
+
+.profile-action-primary:hover {
+  background: #f5f5f5;
+}
+
+.profile-action-primary svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.profile-action-email,
+.profile-action-social {
+  border-color: #222;
+  background: #222;
+  color: #fff;
+}
+
+.profile-action-email:hover,
+.profile-action-social:hover {
+  border-color: #3a3a3a;
+  background: #3a3a3a;
+}
+
+.profile-action-email svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.profile-action-email.is-copied {
+  border-color: #247a4a;
+  background: #247a4a;
+}
+
+.profile-action-social {
+  width: 38px;
+  padding: 0;
+}
+
+.profile-action-social img {
+  display: block;
+  width: 17px;
+  height: 17px;
+  filter: brightness(0) invert(1);
+}
+
 .profile-projects {
   margin-top: 48px;
   text-transform: lowercase;
@@ -3920,9 +4021,52 @@ body.profile-body.theme-dark .project-live-link {
   text-decoration-color: #455d78;
 }
 
+body.profile-body.theme-dark .profile-action-primary {
+  border-color: #f1f1ef;
+  background: #f1f1ef;
+  color: #171717;
+}
+
+body.profile-body.theme-dark .profile-action-primary:hover {
+  background: #fff;
+}
+
+body.profile-body.theme-dark .profile-action-email,
+body.profile-body.theme-dark .profile-action-social {
+  border-color: #303236;
+  background: #242527;
+  color: #e8e9e6;
+}
+
+body.profile-body.theme-dark .profile-action-email:hover,
+body.profile-body.theme-dark .profile-action-social:hover {
+  border-color: #44464b;
+  background: #34363a;
+}
+
+body.profile-body.theme-dark .profile-action-email.is-copied {
+  border-color: #247a4a;
+  background: #247a4a;
+}
+
+body.profile-body.theme-dark .profile-action:focus-visible {
+  outline-color: #9dc7ff;
+}
+
+@media (max-width: 600px) {
+  .profile-contact-actions {
+    justify-content: flex-start;
+  }
+
+  .profile-action-group {
+    flex-wrap: wrap;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .theme-toggle,
-  .theme-toggle-option {
+  .theme-toggle-option,
+  .profile-action {
     transition: none;
   }
 }

@@ -113,6 +113,44 @@
             Have an interesting product to build?
             <a href="mailto:quadrishola03@gmail.com">Reach me by email</a>.
           </p>
+          <nav class="profile-contact-actions" aria-label="Contact and social links">
+            <div class="profile-action-group">
+              <a
+                class="profile-action profile-action-primary"
+                href="mailto:quadrishola03@gmail.com?subject=Let%27s%20book%20a%20call">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="3.5" y="5" width="17" height="16" rx="2" />
+                  <path d="M7.5 3v4M16.5 3v4M3.5 9.5h17M8 14l2.2 2.2 4-4" />
+                </svg>
+                <span>Book a call</span>
+              </a>
+              <button
+                class="profile-action profile-action-email"
+                type="button"
+                data-copy-email="quadrishola03@gmail.com">
+                <span class="profile-action-label">quadrishola03@gmail.com</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="8" y="3" width="13" height="15" rx="2" />
+                  <path d="M5 7H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1" />
+                </svg>
+              </button>
+            </div>
+            <div class="profile-action-group profile-social-actions">
+              <a
+                class="profile-action profile-action-social"
+                href="https://github.com/faiqceo"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub">
+                <img
+                  src="/images/tool-logos/github.svg"
+                  alt=""
+                  width="17"
+                  height="17" />
+              </a>
+            </div>
+            <span class="profile-contact-status sr-only" aria-live="polite"></span>
+          </nav>
         </section>
 
         <section class="profile-projects" aria-labelledby="projects-heading">
@@ -778,6 +816,8 @@
         const bridge = document.querySelector(".profile-bridge");
         const bridgeCar = document.querySelector(".bridge-car");
         const themeToggle = document.querySelector(".theme-toggle");
+        const copyEmailButton = document.querySelector("[data-copy-email]");
+        const copyStatus = document.querySelector(".profile-contact-status");
         const toolBadge = document.querySelector(".profile-tool-badge");
         const toolIcon = document.querySelector(".profile-tool-icon");
         const toolName = document.querySelector(".profile-tool-name");
@@ -807,6 +847,29 @@
                 option.dataset.themeOption === (isDark ? "dark" : "light"),
               );
             });
+          });
+        }
+
+        if (copyEmailButton && copyStatus) {
+          copyEmailButton.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(
+                copyEmailButton.dataset.copyEmail,
+              );
+              copyStatus.textContent = "Email copied to clipboard.";
+              copyEmailButton.classList.add("is-copied");
+              copyEmailButton.querySelector(".profile-action-label").textContent =
+                "Copied!";
+              window.setTimeout(() => {
+                copyEmailButton.classList.remove("is-copied");
+                copyEmailButton.querySelector(".profile-action-label").textContent =
+                  copyEmailButton.dataset.copyEmail;
+              }, 1800);
+            } catch (error) {
+              copyStatus.textContent =
+                "Could not copy the email. Use the email link above.";
+              console.error("Could not copy the contact email.", error);
+            }
           });
         }
 
