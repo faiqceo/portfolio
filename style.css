@@ -1,4 +1,4 @@
-*,
+﻿*,
 *:before,
 *:after {
   box-sizing: border-box;
@@ -4114,3 +4114,4 @@ body.profile-body.theme-dark .profile-action:focus-visible {
   }
 
 }
+
