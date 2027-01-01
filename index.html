@@ -156,58 +156,47 @@
         </section>
 
         <section class="profile-projects" aria-labelledby="projects-heading">
-          <h2 id="projects-heading">Projects</h2>
-          <ul class="project-list">
+          <div class="project-section-heading">
+            <h2 id="projects-heading">Selected work</h2>
+            <div class="project-view-switcher" aria-label="Change project view">
+              <button class="project-view-button is-active" type="button" data-project-view="grid" aria-pressed="true" aria-label="Grid view">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+              </button>
+              <button class="project-view-button" type="button" data-project-view="list" aria-pressed="false" aria-label="List view">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>
+              </button>
+            </div>
+          </div>
+          <ul class="project-list" data-project-view="grid">
             <li>
               <a href="#project/nepogames" data-project="nepogames"
-                ><span class="project-title-group"
-                  ><img class="project-logo" src="images/nepogames-logo.png" alt="" aria-hidden="true" width="20" height="20" /><span class="project-name">Nepogames</span
-                  ><span class="new-badge">New</span></span
-                ><span class="project-meta"
-                  ><span class="project-type">Gaming</span><span class="project-arrow" aria-hidden="true">→</span>
-                  ></span
-                ></a
-              >
+                ><span class="project-folder" aria-hidden="true">
+                  <span class="project-folder-logo project-folder-nepogames"><img src="images/nepogames-logo.png" alt="" width="28" height="28" /></span>
+                </span><span class="project-card-copy"><span class="project-title-group"><span class="project-name">Nepogames</span><span class="new-badge">New</span></span><span class="project-description">A gaming marketplace for discovering and buying games.</span><span class="project-meta"><span class="project-type">Gaming</span><span class="project-arrow" aria-hidden="true">→</span></span></span></a>
             </li>
             <li>
               <a href="#project/escrowgo" data-project="escrowgo"
-                ><span class="project-title-group"
-                  ><img class="project-logo" src="images/escrowgo-logo.png" alt="" aria-hidden="true" width="20" height="20" /><span class="project-name">Escrowgo</span></span
-                ><span class="project-meta"
-                  ><span class="project-type">Payments</span><span class="project-arrow" aria-hidden="true">→</span>
-                  ></span
-                ></a
-              >
+                ><span class="project-folder" aria-hidden="true">
+                  <span class="project-folder-logo project-folder-escrowgo"><img src="images/escrowgo-logo.png" alt="" width="28" height="28" /></span>
+                </span><span class="project-card-copy"><span class="project-title-group"><span class="project-name">Escrowgo</span></span><span class="project-description">Protected payments and QR-verified delivery for online sales.</span><span class="project-meta"><span class="project-type">Payments</span><span class="project-arrow" aria-hidden="true">→</span></span></span></a>
             </li>
             <li>
               <a href="#project/xaam" data-project="xaam"
-                ><span class="project-title-group"
-                  ><img class="project-logo" src="images/xaam-logo.svg" alt="" aria-hidden="true" width="20" height="20" /><span class="project-name">Xaam</span></span
-                ><span class="project-meta"
-                  ><span class="project-type">Education</span><span class="project-arrow" aria-hidden="true">→</span>
-                  ></span
-                ></a
-              >
+                ><span class="project-folder" aria-hidden="true">
+                  <span class="project-folder-logo project-folder-xaam"><img src="images/xaam-logo.svg" alt="" width="28" height="28" /></span>
+                </span><span class="project-card-copy"><span class="project-title-group"><span class="project-name">Xaam</span></span><span class="project-description">Timed CBT practice, past questions, and video lessons.</span><span class="project-meta"><span class="project-type">Education</span><span class="project-arrow" aria-hidden="true">→</span></span></span></a>
             </li>
             <li>
               <a href="#project/playfield" data-project="playfield"
-                ><span class="project-title-group"
-                  ><img class="project-logo" src="images/playfield-logo.png" alt="" aria-hidden="true" width="20" height="20" /><span class="project-name">PlayField</span></span
-                ><span class="project-meta"
-                  ><span class="project-type">Gaming</span><span class="project-arrow" aria-hidden="true">→</span>
-                  ></span
-                ></a
-              >
+                ><span class="project-folder" aria-hidden="true">
+                  <span class="project-folder-logo project-folder-playfield"><img src="images/playfield-logo.png" alt="" width="28" height="28" /></span>
+                </span><span class="project-card-copy"><span class="project-title-group"><span class="project-name">PlayField</span></span><span class="project-description">A free home for familiar multiplayer games.</span><span class="project-meta"><span class="project-type">Gaming</span><span class="project-arrow" aria-hidden="true">→</span></span></span></a>
             </li>
             <li>
               <a href="#project/stylyt" data-project="stylyt"
-                ><span class="project-title-group"
-                  ><span class="project-mark project-mark-stylyt" aria-hidden="true">S</span><span class="project-name">Stylyt</span></span
-                ><span class="project-meta"
-                  ><span class="project-type">Fashion</span><span class="project-arrow" aria-hidden="true">→</span>
-                  ></span
-                ></a
-              >
+                ><span class="project-folder" aria-hidden="true">
+                  <span class="project-folder-logo project-folder-stylyt">S</span>
+                </span><span class="project-card-copy"><span class="project-title-group"><span class="project-name">Stylyt</span></span><span class="project-description">A clothing brand shaped by a distinct visual identity.</span><span class="project-meta"><span class="project-type">Fashion</span><span class="project-arrow" aria-hidden="true">→</span></span></span></a>
             </li>
           </ul>
         </section>
@@ -823,6 +812,9 @@
         const toolBadge = document.querySelector(".profile-tool-badge");
         const toolIcon = document.querySelector(".profile-tool-icon");
         const toolName = document.querySelector(".profile-tool-name");
+        const projectViewButtons = [
+          ...document.querySelectorAll("[data-project-view]"),
+        ].filter((button) => button.matches("button"));
         const tools = [
           { icon: "/images/tool-logos/react.svg", name: "React" },
           { icon: "/images/tool-logos/typescript.svg", name: "TypeScript" },
@@ -899,6 +891,18 @@
           });
         };
 
+        projectViewButtons.forEach((button) => {
+          button.addEventListener("click", () => {
+            const view = button.dataset.projectView;
+            projectList.dataset.projectView = view;
+            projectViewButtons.forEach((option) => {
+              const isActive = option === button;
+              option.classList.toggle("is-active", isActive);
+              option.setAttribute("aria-pressed", String(isActive));
+            });
+          });
+        });
+
         projectLinks.forEach((link) => {
           link.addEventListener("pointerenter", () => selectProject(link));
           link.addEventListener("focus", () => selectProject(link));
@@ -949,6 +953,9 @@
     </script>
   </body>
 </html>
+
+
+
 
 
 
