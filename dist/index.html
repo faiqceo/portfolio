@@ -14,9 +14,10 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet" />
-    <link rel="stylesheet" crossorigin href="/assets/index-C11gNGi9.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CDn3FUAQ.css">
   </head>
   <body class="profile-body">
+    <div class="profile-snow" aria-hidden="true"></div>
     <div class="site-shell" id="top">
       <main class="profile-page" id="home-page">
         <header class="profile-header">
@@ -862,6 +863,7 @@
         const bridge = document.querySelector(".profile-bridge");
         const bridgeCar = document.querySelector(".bridge-car");
         const themeToggle = document.querySelector(".theme-toggle");
+        const snow = document.querySelector(".profile-snow");
         const copyEmailButton = document.querySelector("[data-copy-email]");
         const copyStatus = document.querySelector(".profile-contact-status");
         const toolBadge = document.querySelector(".profile-tool-badge");
@@ -881,6 +883,21 @@
           { icon: "/images/tool-logos/github.svg", name: "GitHub" },
         ];
         let activeTool = 0;
+
+        if (snow) {
+          for (let i = 0; i < 55; i += 1) {
+            const flake = document.createElement("span");
+            const size = 1.5 + Math.random() * 2.8;
+            flake.style.setProperty("--x", `${Math.random() * 100}%`);
+            flake.style.setProperty("--delay", `${-Math.random() * 24}s`);
+            flake.style.setProperty("--duration", `${10 + Math.random() * 14}s`);
+            flake.style.setProperty("--drift", `${-45 + Math.random() * 90}px`);
+            flake.style.setProperty("--size", `${size}px`);
+            flake.style.setProperty("--alpha", `${0.25 + Math.random() * 0.55}`);
+            if (Math.random() < 0.14) flake.classList.add("is-flake");
+            snow.appendChild(flake);
+          }
+        }
 
         if (themeToggle) {
           const themeOptions = [

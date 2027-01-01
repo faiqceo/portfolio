@@ -532,6 +532,12 @@ html.reduced-motion .hero-status-dot {
     animation: none;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .profile-snow span {
+      animation: none;
+    }
+  }
+
   .anim-item {
     animation: none;
     opacity: 1;
@@ -2876,7 +2882,55 @@ body.profile-body {
   line-height: 1.45;
 }
 
+.profile-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.profile-snow span {
+  position: absolute;
+  top: -24px;
+  left: var(--x);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, var(--alpha));
+  box-shadow: 0 0 7px rgba(255, 255, 255, .35);
+  animation: profile-snow-fall var(--duration) linear infinite;
+  animation-delay: var(--delay);
+}
+
+.profile-snow span.is-flake {
+  border-radius: 0;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+}
+
+body.profile-body.theme-dark .profile-snow {
+  opacity: 1;
+}
+
+@keyframes profile-snow-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -24px, 0);
+  }
+  10%, 90% {
+    opacity: var(--alpha);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--drift), 110vh, 0);
+  }
+}
+
 .profile-body .site-shell {
+  position: relative;
+  z-index: 2;
   min-height: 100vh;
   background: #fff;
   color: #171717;
@@ -4173,6 +4227,10 @@ body.profile-body.theme-dark,
 body.profile-body.theme-dark .site-shell {
   background: #111214;
   color: #e8e9e6;
+}
+
+body.profile-body.theme-dark .site-shell {
+  background: transparent;
 }
 
 body.profile-body.theme-dark .theme-toggle {
