@@ -3412,6 +3412,7 @@ body.profile-body.theme-dark .profile-snow {
 
 .project-list[data-project-view="grid"] {
   display: grid;
+  background: none;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   justify-content: initial;
   gap: 18px 14px;
@@ -3523,14 +3524,27 @@ body.profile-body.theme-dark .profile-snow {
 }
 
 .project-list[data-project-view="list"] {
+  position: relative;
   display: grid;
   gap: 8px;
-  background: linear-gradient(to right, transparent 0 119px, #e7a1a1 119px 120px, transparent 120px);
+  background: none;
+}
+
+.project-list[data-project-view="list"]::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 120px;
+  z-index: 3;
+  width: 1px;
+  background: #e7a1a1;
+  content: "";
+  pointer-events: none;
 }
 
 .project-list[data-project-view="list"] a {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+  grid-template-columns: 162px minmax(0, 1fr);
   align-items: center;
   gap: 0;
   padding: 8px 0;
@@ -4302,6 +4316,27 @@ body.profile-body.theme-dark .project-list {
   background: linear-gradient(to right, transparent 0 35px, #503a41 35px 36px, transparent 36px);
 }
 
+body.profile-body.theme-dark .project-list[data-project-view="grid"] {
+  background: none;
+}
+
+body.profile-body.theme-dark .project-list[data-project-view="list"] {
+  position: relative;
+  background: none;
+}
+
+body.profile-body.theme-dark .project-list[data-project-view="list"]::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 120px;
+  z-index: 3;
+  width: 1px;
+  background: #503a41;
+  content: "";
+  pointer-events: none;
+}
+
 body.profile-body.theme-dark .project-view-switcher {
   border-color: #343536;
   background: #1a1b1c;
@@ -4339,7 +4374,7 @@ body.profile-body.theme-dark .project-list li:last-child {
   }
 
   .project-list[data-project-view="list"] a {
-    grid-template-columns: 150px minmax(0, 1fr);
+    grid-template-columns: 162px minmax(0, 1fr);
   }
 
   .project-list[data-project-view="list"] .project-card-copy {
