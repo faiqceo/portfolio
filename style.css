@@ -3799,6 +3799,14 @@ body.profile-body.theme-dark .profile-snow {
   margin-top: 48px;
 }
 
+.sig path[clip-path] {
+  fill: #171717;
+}
+
+.sig-line {
+  stroke: #171717;
+}
+
 .profile-github-heading {
   display: flex;
   align-items: baseline;
@@ -3829,7 +3837,61 @@ body.profile-body.theme-dark .profile-snow {
 
 .github-contribution-wrap {
   padding: 12px 0 8px;
-  border-top: 1px solid #b9d8f4;
+}
+
+.github-contribution-chart {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+}
+
+.github-contribution-weekdays {
+  display: grid;
+  grid-template-rows: repeat(7, 12px);
+  gap: 4px;
+  padding-top: 18px;
+  color: #929292;
+  font-size: 9px;
+  line-height: 10px;
+}
+
+.github-contribution-weekdays span:nth-child(1) { grid-row: 2; }
+.github-contribution-weekdays span:nth-child(2) { grid-row: 4; }
+.github-contribution-weekdays span:nth-child(3) { grid-row: 6; }
+
+.github-contribution-months {
+  position: relative;
+  width: 636px;
+  height: 18px;
+  color: #929292;
+  font-size: 9px;
+  line-height: 18px;
+}
+
+.github-contribution-months span {
+  position: absolute;
+  top: 0;
+  left: calc(var(--week) * 12px);
+}
+
+.github-contribution-year-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.github-contribution-year {
+  color: #171717;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.github-contribution-total {
+  color: #929292;
+  font-size: 11px;
 }
 
 .github-contribution-grid {
@@ -3837,10 +3899,10 @@ body.profile-body.theme-dark .profile-snow {
   grid-auto-flow: column;
   grid-auto-columns: 10px;
   grid-template-rows: repeat(7, 10px);
-  gap: 3px;
+  gap: 2px;
   width: max-content;
   max-width: 100%;
-  overflow-x: auto;
+  overflow: visible;
   padding-bottom: 4px;
 }
 
@@ -3879,8 +3941,8 @@ body.profile-body.theme-dark .profile-snow {
 }
 
 .github-contribution-legend i {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 .footer-quote {
@@ -4455,10 +4517,6 @@ body.profile-body.theme-dark .project-list li:last-child {
   border-color: #30343a;
 }
 
-body.profile-body.theme-dark .github-contribution-wrap {
-  border-color: #30343a;
-}
-
 body.profile-body.theme-dark .github-contribution-day[data-level="0"],
 body.profile-body.theme-dark .github-contribution-legend i[data-level="0"] {
   background: #21262d;
@@ -4466,8 +4524,48 @@ body.profile-body.theme-dark .github-contribution-legend i[data-level="0"] {
 
 body.profile-body.theme-dark .github-contribution-status,
 body.profile-body.theme-dark .github-contribution-legend,
+body.profile-body.theme-dark .github-contribution-weekdays,
+body.profile-body.theme-dark .github-contribution-months,
+body.profile-body.theme-dark .github-contribution-total,
 body.profile-body.theme-dark .profile-github-heading a {
   color: #989aa0;
+}
+
+body.profile-body.theme-dark .github-contribution-year {
+  color: #e8e9e6;
+}
+
+@media (max-width: 700px) {
+  .github-contribution-months {
+    width: 265px;
+  }
+
+  .github-contribution-months span {
+    left: calc(var(--week) * 5px);
+  }
+
+  .github-contribution-weekdays {
+    grid-template-rows: repeat(7, 5px);
+  }
+
+  .github-contribution-grid {
+    grid-auto-columns: 4px;
+    grid-template-rows: repeat(7, 4px);
+    gap: 1px;
+  }
+
+  .github-contribution-day {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+body.profile-body.theme-dark .sig path[clip-path] {
+  fill: #f5f5f5;
+}
+
+body.profile-body.theme-dark .sig-line {
+  stroke: #f5f5f5;
 }
 
 @media (max-width: 900px) {
