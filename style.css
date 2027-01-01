@@ -3377,7 +3377,7 @@ body.profile-body {
   display: grid;
   width: 150px;
   height: 78px;
-  margin: 8px auto 0;
+  margin: 20px auto 0;
   place-items: center;
   border-radius: 10px 10px 7px 7px;
   background: #dcecff;
@@ -3386,10 +3386,10 @@ body.profile-body {
 
 .project-folder::before {
   position: absolute;
-  top: -8px;
+  top: -20px;
   left: 0;
   width: 72px;
-  height: 17px;
+  height: 20px;
   border-radius: 8px 8px 0 0;
   background: #f8f6ef;
   content: "";
@@ -3411,7 +3411,7 @@ body.profile-body {
   position: absolute;
   z-index: 1;
   top: -3px;
-  left: 36px;
+  left: 31px;
   display: grid;
   width: 28px;
   height: 28px;
@@ -3441,10 +3441,11 @@ body.profile-body {
 }
 
 .project-list [data-project="nepogames"] .project-folder { background: #dcecff; }
-.project-list [data-project="escrowgo"] .project-folder { background: #ffe2c2; }
-.project-list [data-project="xaam"] .project-folder { background: #c8f8df; }
-.project-list [data-project="playfield"] .project-folder { background: #dfd0ff; }
-.project-list [data-project="stylyt"] .project-folder { background: #f7dcd1; }
+.project-list [data-project="escrowgo"] .project-folder { background: linear-gradient(180deg, #f8ad68, #f47a24); }
+.project-list [data-project="xaam"] .project-folder { background: linear-gradient(180deg, #8be6c4, #4cc6a2); }
+.project-list [data-project="playfield"] .project-folder { background: linear-gradient(180deg, #b891f5, #7a43d8); }
+.project-list [data-project="stylyt"] .project-folder { background: linear-gradient(180deg, #f1b2bc, #d86e84); }
+.project-list [data-project="nepogames"] .project-folder { background: linear-gradient(180deg, #70b9f5, #3b8fe8); }
 
 .project-card-copy {
   display: block;
@@ -3494,29 +3495,30 @@ body.profile-body {
 }
 
 .project-list[data-project-view="list"] .project-folder {
-  width: 150px;
-  height: 78px;
-  margin: 8px 0 0;
+  width: 92px;
+  height: 50px;
+  margin: 12px 0 0 48px;
+  border-radius: 7px 7px 5px 5px;
 }
 
 .project-list[data-project-view="list"] .project-folder::before {
-  top: -8px;
-  width: 72px;
-  height: 17px;
-  border-radius: 8px 8px 0 0;
+  top: -12px;
+  width: 44px;
+  height: 12px;
+  border-radius: 5px 5px 0 0;
 }
 
 .project-list[data-project-view="list"] .project-folder-logo {
-  top: -3px;
-  left: 36px;
-  width: 28px;
-  height: 28px;
+  top: -2px;
+  left: 22px;
+  width: 18px;
+  height: 18px;
   border-radius: 0;
 }
 
 .project-list[data-project-view="list"] .project-folder-logo img {
-  width: 28px;
-  height: 28px;
+  width: 18px;
+  height: 18px;
 }
 
 .project-list[data-project-view="list"] .project-card-copy {
