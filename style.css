@@ -3471,7 +3471,7 @@ body.profile-body {
 .project-list[data-project-view="list"] {
   display: grid;
   gap: 8px;
-  background: linear-gradient(to right, transparent 0 35px, #e7a1a1 35px 36px, transparent 36px);
+  background: linear-gradient(to right, transparent 0 119px, #e7a1a1 119px 120px, transparent 120px);
 }
 
 .project-list[data-project-view="list"] a {
@@ -3496,7 +3496,7 @@ body.profile-body {
 .project-list[data-project-view="list"] .project-folder {
   width: 80px;
   height: 85px;
-  margin: 12px 0 0 80px;
+  margin: 12px 0 0 0;
 }
 
 .project-list[data-project-view="list"] .project-folder::before {
