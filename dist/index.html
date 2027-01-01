@@ -14,7 +14,7 @@
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
       rel="stylesheet" />
-    <link rel="stylesheet" crossorigin href="/assets/index-DrDKr3He.css">
+    <link rel="stylesheet" crossorigin href="/assets/index-CXlcFlJG.css">
   </head>
   <body class="profile-body">
     <div class="profile-snow" aria-hidden="true"></div>
@@ -255,6 +255,20 @@
                 </span><span class="project-card-copy"><span class="project-title-group"><span class="project-name">Stylyt</span></span><span class="project-description">A clothing brand shaped by a distinct visual identity.</span><span class="project-meta"><span class="project-type">Fashion</span><span class="project-arrow" aria-hidden="true">→</span></span></span></a>
             </li>
           </ul>
+        </section>
+
+        <section class="profile-github" aria-labelledby="github-heading">
+          <div class="profile-github-heading">
+            <h2 id="github-heading">GitHub activity</h2>
+            <a href="https://github.com/faiqceo" target="_blank" rel="noopener noreferrer">View profile <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="github-contribution-wrap">
+            <div class="github-contribution-grid" aria-label="GitHub contribution activity for the last 12 weeks"></div>
+            <p class="github-contribution-status" aria-live="polite">Loading GitHub activity…</p>
+          </div>
+          <div class="github-contribution-legend" aria-hidden="true">
+            <span>Less</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>More</span>
+          </div>
         </section>
 
         <footer class="profile-footer">
@@ -864,6 +878,8 @@
         const bridgeCar = document.querySelector(".bridge-car");
         const themeToggle = document.querySelector(".theme-toggle");
         const snow = document.querySelector(".profile-snow");
+        const githubContributionGrid = document.querySelector(".github-contribution-grid");
+        const githubContributionStatus = document.querySelector(".github-contribution-status");
         const copyEmailButton = document.querySelector("[data-copy-email]");
         const copyStatus = document.querySelector(".profile-contact-status");
         const toolBadge = document.querySelector(".profile-tool-badge");
@@ -897,6 +913,60 @@
             if (Math.random() < 0.14) flake.classList.add("is-flake");
             snow.appendChild(flake);
           }
+
+          const loadGitHubActivity = async () => {
+            if (!githubContributionGrid || !githubContributionStatus) return;
+            githubContributionStatus.textContent = "Loading GitHub activity…";
+
+            try {
+              const response = await fetch(
+                "https://api.github.com/users/faiqceo/events/public?per_page=100",
+                { headers: { Accept: "application/vnd.github+json" } },
+              );
+              if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
+              const events = await response.json();
+              const counts = new Map();
+
+              events.forEach((event) => {
+                if (event.type !== "PushEvent") return;
+                const date = new Date(event.created_at).toISOString().slice(0, 10);
+                const commits = Number(event.payload?.size || event.payload?.commits?.length || 0);
+                counts.set(date, (counts.get(date) || 0) + commits);
+              });
+
+              githubContributionGrid.replaceChildren();
+              const today = new Date();
+              today.setUTCHours(0, 0, 0, 0);
+              const dateFormatter = new Intl.DateTimeFormat(undefined, {
+                month: "short",
+                day: "numeric",
+                year: "numeric",
+              });
+
+              for (let offset = 83; offset >= 0; offset -= 1) {
+                const date = new Date(today);
+                date.setUTCDate(today.getUTCDate() - offset);
+                const key = date.toISOString().slice(0, 10);
+                const count = counts.get(key) || 0;
+                const level = count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 10 ? 3 : 4;
+                const day = document.createElement("span");
+                day.className = "github-contribution-day";
+                day.dataset.level = String(level);
+                day.dataset.date = key;
+                day.title = `${dateFormatter.format(date)} · ${count} commit${count === 1 ? "" : "s"}`;
+                day.setAttribute("aria-label", day.title);
+                githubContributionGrid.appendChild(day);
+              }
+
+              githubContributionStatus.textContent = "Public push activity from the last 12 weeks.";
+            } catch (error) {
+              githubContributionStatus.textContent = "Could not load GitHub activity. View the profile on GitHub.";
+              console.error("Could not load GitHub activity.", error);
+            }
+          };
+
+          loadGitHubActivity();
+          window.setInterval(loadGitHubActivity, 300000);
         }
 
         if (themeToggle) {
