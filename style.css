@@ -3244,7 +3244,7 @@ body.profile-body {
   width: min(960px, calc(100vw - 48px));
   margin-top: 48px;
   margin-left: 50%;
-  transform: translateX(-50%);
+  translate: -50% 0;
   text-transform: lowercase;
 }
 
