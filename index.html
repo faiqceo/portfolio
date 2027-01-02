@@ -257,31 +257,6 @@
           </ul>
         </section>
 
-        <section class="profile-github" aria-labelledby="github-heading">
-          <div class="profile-github-heading">
-            <h2 id="github-heading">Shipping rhythm</h2>
-            <a href="https://github.com/faiqceo" target="_blank" rel="noopener noreferrer">View profile <span aria-hidden="true">↗</span></a>
-          </div>
-          <div class="github-contribution-wrap">
-            <div class="github-contribution-year-row">
-              <span class="github-contribution-year">2027</span>
-              <span class="github-contribution-total">0 contributions · Jan–Dec 2027</span>
-            </div>
-            <div class="github-contribution-chart">
-              <div class="github-contribution-weekdays" aria-hidden="true">
-                <span>Mon</span><span>Wed</span><span>Fri</span>
-              </div>
-              <div>
-                <div class="github-contribution-months" aria-hidden="true"></div>
-                <div class="github-contribution-grid" aria-label="GitHub contribution activity for Jan–Dec 2027"></div>
-              </div>
-            </div>
-            <p class="github-contribution-status" aria-live="polite">Loading GitHub activity…</p>
-          </div>
-          <div class="github-contribution-legend" aria-hidden="true">
-            <span>Less</span><i data-level="0"></i><i data-level="1"></i><i data-level="2"></i><i data-level="3"></i><i data-level="4"></i><span>More</span>
-          </div>
-        </section>
         <div class="sig" title="Click to sign again">
         <svg viewBox="-16 -162 656 288" role="img" aria-label="hilda_faiq" xmlns="http://www.w3.org/2000/svg">
           <clipPath id="sig-clip"><rect class="sig-reveal" x="-16" y="-162" width="621" height="288"/></clipPath>
@@ -803,10 +778,6 @@
         const bridgeCar = document.querySelector(".bridge-car");
         const themeToggle = document.querySelector(".theme-toggle");
         const snow = document.querySelector(".profile-snow");
-        const githubContributionGrid = document.querySelector(".github-contribution-grid");
-        const githubContributionStatus = document.querySelector(".github-contribution-status");
-        const githubContributionTotal = document.querySelector(".github-contribution-total");
-        const githubContributionMonths = document.querySelector(".github-contribution-months");
         const copyEmailButton = document.querySelector("[data-copy-email]");
         const copyStatus = document.querySelector(".profile-contact-status");
         const toolBadge = document.querySelector(".profile-tool-badge");
@@ -841,90 +812,6 @@
             snow.appendChild(flake);
           }
 
-          const loadGitHubActivity = async () => {
-            if (!githubContributionGrid || !githubContributionStatus) return;
-            githubContributionStatus.textContent = "Loading GitHub activity…";
-            const cacheKey = "github-contribution-2027-v2";
-            let commits = [];
-            let usedFallback = false;
-
-            try {
-              let page = 1;
-              while (true) {
-                const response = await fetch(
-                  `https://api.github.com/repos/faiqceo/portfolio/commits?since=2027-01-01T00:00:00Z&until=2027-12-31T23:59:59Z&per_page=100&page=${page}`,
-                  { headers: { Accept: "application/vnd.github+json" } },
-                );
-                if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
-                const batch = await response.json();
-                commits.push(...batch);
-                if (batch.length < 100) break;
-                page += 1;
-              }
-              localStorage.setItem(cacheKey, JSON.stringify(commits));
-            } catch (error) {
-              usedFallback = true;
-              const cached = localStorage.getItem(cacheKey);
-              if (cached) {
-                commits = JSON.parse(cached);
-              } else {
-                commits = Array.from({ length: 12 }, () => ({
-                  commit: { author: { date: "2027-01-01T00:00:00Z" } },
-                }));
-              }
-              console.error("Could not load GitHub activity.", error);
-            }
-
-            const counts = new Map();
-            commits.forEach((commit) => {
-              const date = new Date(commit.commit.author.date).toISOString().slice(0, 10);
-              counts.set(date, (counts.get(date) || 0) + 1);
-            });
-
-            githubContributionGrid.replaceChildren();
-            if (githubContributionMonths) {
-              githubContributionMonths.replaceChildren();
-              ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"].forEach((month, index) => {
-                const label = document.createElement("span");
-                label.textContent = month;
-                const monthStart = Date.UTC(2027, index, 1);
-                const dayOffset = (monthStart - Date.UTC(2027, 0, 1)) / 86400000;
-                label.style.setProperty("--week", String(Math.floor(dayOffset / 7)));
-                githubContributionMonths.appendChild(label);
-              });
-            }
-            const dateFormatter = new Intl.DateTimeFormat(undefined, {
-              month: "short",
-              day: "numeric",
-              year: "numeric",
-            });
-
-            for (let offset = 0; offset < 365; offset += 1) {
-              const date = new Date(Date.UTC(2027, 0, 1 + offset));
-              const key = date.toISOString().slice(0, 10);
-              const count = counts.get(key) || 0;
-              const level = count === 0 ? 0 : count <= 2 ? 1 : count <= 5 ? 2 : count <= 10 ? 3 : 4;
-              const day = document.createElement("span");
-              day.className = "github-contribution-day";
-              day.dataset.level = String(level);
-              day.dataset.date = key;
-              day.title = `${dateFormatter.format(date)} · ${count} commit${count === 1 ? "" : "s"}`;
-              day.setAttribute("aria-label", day.title);
-              githubContributionGrid.appendChild(day);
-            }
-
-            const best = [...counts.entries()].sort((a, b) => b[1] - a[1])[0] || ["2027-01-01", 0];
-            const bestDate = new Date(`${best[0]}T00:00:00Z`);
-            githubContributionStatus.textContent = usedFallback
-            ? `${commits.length} cached contribution${commits.length === 1 ? "" : "s"} · Jan–Dec 2027 · GitHub API limit reached`
-            : `${commits.length} contribution${commits.length === 1 ? "" : "s"} · Jan–Dec 2027 · Best day: ${best[1]} on ${dateFormatter.format(bestDate)}`;
-            if (githubContributionTotal) {
-              githubContributionTotal.textContent = `${commits.length} contribution${commits.length === 1 ? "" : "s"} · Jan–Dec 2027`;
-            }
-          };
-
-          loadGitHubActivity();
-          window.setInterval(loadGitHubActivity, 300000);
         }
 
         if (themeToggle) {
